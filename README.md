@@ -236,7 +236,7 @@ yarn run lint
 ##### 树结构数-编辑
 ![输入图片说明](https://images.gitee.com/uploads/images/2020/0609/103159_7558a1cf_1870948.png "树结构数据-编辑.png")
 
-其他说明
+其他说明：
 ----
 jeecg-Boot技术官网： http://www.jeecg.com
 

@@ -3,7 +3,7 @@ Finer 进销存系统
 
 [![AUR](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg)]()
 [![](https://img.shields.io/badge/Author-FINER团队-orange.svg)]()
-[![](https://img.shields.io/badge/version-1.3.5-brightgreen.svg)]()
+[![](https://img.shields.io/badge/version-1.3.6-brightgreen.svg)]()
 
 介绍
 -----------------------------------
@@ -309,9 +309,7 @@ yarn config set registry https://registry.npm.taobao.org --global
 yarn config set disturl https://npm.taobao.org/dist --global
 ```
 
-### JAVA开发环境
-- node-v12.16.0-x64.msi
-- yarn-1.21.1.msi
+### 后端环境
 - ideaIU-2019.2.3.exe
 - jdk-8u191-windows-x64.exe
 - apache-maven-3.5.4.zip

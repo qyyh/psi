@@ -304,12 +304,13 @@ yarn -v
 
 #### 配置镜像
 ```bash
-npm config set registry https://registry.npm.taobao.org --global
+npm config set registry https://registry.npmmirror.com --global
 npm config set disturl https://npm.taobao.org/dist --global
 
-yarn config set registry https://registry.npm.taobao.org --global
+yarn config set registry https://registry.npmmirror.com --global
 yarn config set disturl https://npm.taobao.org/dist --global
 ```
+registry候选：https://mirrors.huaweicloud.com/repository/npm/
 
 ### 后端环境
 - ideaIU-2019.2.3.exe

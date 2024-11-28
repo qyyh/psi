@@ -310,7 +310,8 @@ npm config set disturl https://npm.taobao.org/dist --global
 yarn config set registry https://registry.npmmirror.com --global
 yarn config set disturl https://npm.taobao.org/dist --global
 ```
-registry候选：https://mirrors.huaweicloud.com/repository/npm/
+- registry候选：https://mirrors.huaweicloud.com/repository/npm/
+- disturl 候选：https://mirrors.huaweicloud.com/nodejs/
 
 ### 后端环境
 - ideaIU-2019.2.3.exe

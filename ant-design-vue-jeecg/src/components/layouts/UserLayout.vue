@@ -5,11 +5,11 @@
         <div class="header">
           <a href="/">
             <img src="~@/assets/logo.svg" class="logo" alt="logo">
-            <span class="title">进销存</span>
+            <span class="title">椰罗万象</span>
           </a>
         </div>
         <div class="desc">
-          开放，合作，更快更好更卓越......
+          开放，专业，合作，更快更好更卓越......
         </div>
       </div>
 

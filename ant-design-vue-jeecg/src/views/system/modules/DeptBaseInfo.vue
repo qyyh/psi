@@ -1,7 +1,7 @@
 <template>
   <div :visible="visible">
     <a-descriptions size="small" bordered :column="1">
-      <a-descriptions-item label="机构名称">{{model.departName}}</a-descriptions-item>
+      <a-descriptions-item label="门店名称">{{model.departName}}</a-descriptions-item>
       <a-descriptions-item label="上级部门"><span>{{model.parentId}}</span></a-descriptions-item>
       <a-descriptions-item label="机构编码"><span>{{model.orgCode}}</span></a-descriptions-item>
       <a-descriptions-item label="机构类型"><span>{{model.orgCategory}}</span></a-descriptions-item>

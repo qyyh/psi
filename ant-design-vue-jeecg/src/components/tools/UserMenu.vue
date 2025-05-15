@@ -40,7 +40,7 @@
       <a-menu slot="overlay" class="user-dropdown-menu-wrapper">
         <a-menu-item key="5" @click="updateCurrentDepart">
           <a-icon type="cluster"/>
-          <span>切换部门</span>
+          <span>切换门店</span>
         </a-menu-item>
         <a-menu-item key="4" @click="updatePassword">
           <a-icon type="setting"/>
@@ -67,7 +67,7 @@
     <span style="margin: 0 8px">当前月度：{{bizPeriod().year}}-{{bizPeriod().month}}</span>
 
     <user-password ref="userPassword"></user-password>
-    <depart-select ref="departSelect" :closable="true" title="部门切换"></depart-select>
+    <depart-select ref="departSelect" :closable="true" title="门店切换"></depart-select>
     <setting-drawer ref="settingDrawer" :closable="true" title="系统设置"></setting-drawer>
   </div>
 </template>
@@ -121,7 +121,7 @@
 
     mounted() {
       //如果是单点登录模式
-      if (process.env.VUE_APP_SSO == 'true') {
+      if (process.env.VUE_APP_SSO === 'true') {
         let depart = this.userInfo().orgCode
         if (!depart) {
           this.updateCurrentDepart()

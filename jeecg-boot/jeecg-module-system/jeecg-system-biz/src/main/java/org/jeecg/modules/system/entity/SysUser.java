@@ -163,6 +163,30 @@ public class SysUser implements Serializable {
      */
     private Integer activitiSync;
 
+    @Excel(name = "身份证号", width = 15)
+    private String idNo;
+    @Excel(name = "银行卡号", width = 15)
+    private String bankNo;
+    @Excel(name = "备注", width = 15)
+    private String memo;
+
+    /**
+     * 入职时间
+     */
+    @Excel(name = "入职时间", width = 15, format = "yyyy-MM-dd")
+    @JsonFormat(timezone = "GMT+8", pattern = "yyyy-MM-dd")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date inTime;
+
+    /**
+     * 入职时间
+     */
+    @Excel(name = "离职时间", width = 15, format = "yyyy-MM-dd")
+    @JsonFormat(timezone = "GMT+8", pattern = "yyyy-MM-dd")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date outTime;
+
+
     /**
      * 身份（0 普通成员 1 上级）
      */

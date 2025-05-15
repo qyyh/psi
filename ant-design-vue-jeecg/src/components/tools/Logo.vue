@@ -21,7 +21,7 @@
     props: {
       title: {
         type: String,
-        default: '进销存',
+        default: '椰罗万象',
         required: false
       },
       showTitle: {

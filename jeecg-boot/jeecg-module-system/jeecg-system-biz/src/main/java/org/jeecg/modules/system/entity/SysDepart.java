@@ -33,7 +33,7 @@ public class SysDepart implements Serializable {
 	/**父机构ID*/
 	private String parentId;
 	/**机构/部门名称*/
-	@Excel(name="机构/部门名称",width=15)
+	@Excel(name="大区/门店名称",width=15)
 	private String departName;
 	/**英文名*/
 	@Excel(name="英文名",width=15)
@@ -58,7 +58,7 @@ public class SysDepart implements Serializable {
 	@Excel(name="手机号",width=15)
 	private String mobile;
 	/**传真*/
-	@Excel(name="传真",width=15)
+	@Excel(name="门店确认码",width=15)
 	private String fax;
 	/**地址*/
 	@Excel(name="地址",width=15)

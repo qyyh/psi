@@ -31,12 +31,12 @@
       <a-form-model-item v-if="isMultiDepart" :labelCol="{span:4}" :wrapperCol="{span:20}" style="margin-bottom:10px" :validate-status="validate_status2">
         <a-tooltip placement="topLeft" >
           <template slot="title">
-            <span>您有多个部门，请选择登录部门</span>
+            <span>您有多个门店，请选择登录门店</span>
           </template>
           <a-avatar style="backgroundColor:rgb(104, 208, 203);" icon="gold" />
         </a-tooltip>
 
-        <a-select @change="handleDepartChange" :class="{'valid-error':validate_status2=='error'}" placeholder="请选择登录部门" style="margin-left:10px;width: 80%">
+        <a-select @change="handleDepartChange" :class="{'valid-error':validate_status2=='error'}" placeholder="请选择登录门店" style="margin-left:10px;width: 80%">
           <a-icon slot="suffixIcon" type="gold" />
           <a-select-option v-for="d in departList" :key="d.id" :value="d.orgCode">
             {{ d.departName }}
@@ -76,9 +76,9 @@ export default {
     computed:{
       title(){
         if(this.isMultiDepart && this.isMultiTenant){
-          return '请选择租户和部门'
+          return '请选择租户和门店'
         }else if(this.isMultiDepart && !this.isMultiTenant){
-          return '请选择部门'
+          return '请选择门店'
         }else if(!this.isMultiDepart && this.isMultiTenant){
           return '请选择租户'
         }
@@ -98,14 +98,15 @@ export default {
         if(multi_depart==0){
           this.$notification.warn({
             message: '提示',
-            description: `您尚未归属部门,请确认账号信息`,
+            description: `您尚未归属门店,请确认账号信息`,
             duration:3
           });
           this.isMultiDepart = false
         }else if(multi_depart==2){
           this.visible=true
           this.isMultiDepart = true
-          this.departList = loginResult.departs
+          this.departList = loginResult.departs.filter(i=>i.orgCategory!=='1');
+          // this.departList = loginResult.departs
         }else {
           this.isMultiDepart = false
         }

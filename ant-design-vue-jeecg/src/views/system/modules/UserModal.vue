@@ -62,32 +62,32 @@
         </a-form-model-item>
 
         <!--部门分配-->
-        <a-form-model-item label="部门分配" :labelCol="labelCol" :wrapperCol="wrapperCol" v-show="!departDisabled">
+        <a-form-model-item label="门店分配" :labelCol="labelCol" :wrapperCol="wrapperCol" v-show="!departDisabled">
           <j-select-depart v-model="model.selecteddeparts" :multi="true" @back="backDepartInfo" :backDepart="true" :treeOpera="true">></j-select-depart>
         </a-form-model-item>
 
-        <!--租户分配-->
-        <a-form-model-item label="租户分配" :labelCol="labelCol" :wrapperCol="wrapperCol" v-show="!departDisabled">
-          <j-multi-select-tag
-                  :disabled="disableSubmit"
-                  v-model="model.relTenantIds"
-                  :options="tenantsOptions"
-                  placeholder="请选择租户">
-          </j-multi-select-tag>
-        </a-form-model-item>
+<!--        &lt;!&ndash;租户分配&ndash;&gt;-->
+<!--        <a-form-model-item label="租户分配" :labelCol="labelCol" :wrapperCol="wrapperCol" v-show="!departDisabled">-->
+<!--          <j-multi-select-tag-->
+<!--                  :disabled="disableSubmit"-->
+<!--                  v-model="model.relTenantIds"-->
+<!--                  :options="tenantsOptions"-->
+<!--                  placeholder="请选择租户">-->
+<!--          </j-multi-select-tag>-->
+<!--        </a-form-model-item>-->
 
-        <a-form-model-item label="身份" :labelCol="labelCol" :wrapperCol="wrapperCol">
-          <a-radio-group  v-model="model.userIdentity"  @change="identityChange">
-            <a-radio :value="1">普通用户</a-radio>
-            <a-radio :value="2">上级</a-radio>
-          </a-radio-group>
-        </a-form-model-item>
-        <a-form-model-item label="负责部门" :labelCol="labelCol" :wrapperCol="wrapperCol"  v-show="departIdShow==true">
+<!--        <a-form-model-item label="身份" :labelCol="labelCol" :wrapperCol="wrapperCol">-->
+<!--          <a-radio-group  v-model="model.userIdentity"  @change="identityChange">-->
+<!--            <a-radio :value="1">普通用户</a-radio>-->
+<!--            <a-radio :value="2">上级</a-radio>-->
+<!--          </a-radio-group>-->
+<!--        </a-form-model-item>-->
+        <a-form-model-item label="负责门店" :labelCol="labelCol" :wrapperCol="wrapperCol"  v-show="departIdShow==true">
           <j-multi-select-tag
                   :disabled="disableSubmit"
                   v-model="model.departIds"
                   :options="nextDepartOptions"
-                  placeholder="请选择负责部门">
+                  placeholder="请选择负责门店">
           </j-multi-select-tag>
         </a-form-model-item>
 
@@ -110,6 +110,29 @@
             <a-select-option :value="2">女</a-select-option>
           </a-select>
         </a-form-model-item>
+        <a-form-model-item label="入职时间" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-date-picker
+            style="width: 100%"
+            placeholder="请选择入职时间"
+            v-model="model.inTime"
+            :format="dateFormat"
+            :getCalendarContainer="node => node.parentNode"/>
+        </a-form-model-item>
+
+        <a-form-model-item label="身份证号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="email">
+          <a-input placeholder="请输入身份证号" v-model="model.idNo" />
+        </a-form-model-item>
+        <a-form-model-item label="银行证号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="email">
+          <a-input placeholder="请输入银行证号" v-model="model.bankNo" />
+        </a-form-model-item>
+        <a-form-model-item label="离职时间" :labelCol="labelCol" :wrapperCol="wrapperCol">
+          <a-date-picker
+            style="width: 100%"
+            placeholder="请选择离职时间"
+            v-model="model.outTime"
+            :format="dateFormat"
+            :getCalendarContainer="node => node.parentNode"/>
+        </a-form-model-item>
 
         <a-form-model-item label="邮箱" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="email">
           <a-input placeholder="请输入邮箱" v-model="model.email" />
@@ -119,9 +142,9 @@
           <a-input placeholder="请输入座机" v-model="model.telephone" />
         </a-form-model-item>
 
-        <a-form-model-item label="工作流引擎" :labelCol="labelCol" :wrapperCol="wrapperCol">
-          <j-dict-select-tag  v-model="model.activitiSync"  placeholder="请选择是否同步工作流引擎" :type="'radio'" dictCode="activiti_sync"/>
-        </a-form-model-item>
+<!--        <a-form-model-item label="工作流引擎" :labelCol="labelCol" :wrapperCol="wrapperCol">-->
+<!--          <j-dict-select-tag  v-model="model.activitiSync"  placeholder="请选择是否同步工作流引擎" :type="'radio'" dictCode="activiti_sync"/>-->
+<!--        </a-form-model-item>-->
 
       </a-form-model>
     </a-spin>
@@ -231,7 +254,7 @@
         }else{
           this.departIdShow=false;
         }
-
+        this.departIdShow=true;
         if(record.hasOwnProperty("id")){
           that.getUserRoles(record.id);
           that.getUserDeparts(record.id);

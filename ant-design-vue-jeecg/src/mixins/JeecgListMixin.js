@@ -6,7 +6,7 @@
 import { filterObj } from '@/utils/util';
 import { deleteAction, getAction,downFile,getFileAccessHttpUrl } from '@/api/manage'
 import Vue from 'vue'
-import { ACCESS_TOKEN, TENANT_ID } from "@/store/mutation-types"
+import {ACCESS_TOKEN, TENANT_ID, USER_INFO} from "@/store/mutation-types"
 import store from '@/store'
 
 export const JeecgListMixin = {

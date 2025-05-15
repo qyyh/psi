@@ -273,7 +273,9 @@ public class LoginController {
 		}
 		String orgCode= user.getOrgCode();
 		this.sysUserService.updateUserDepart(username, orgCode);
+		SysDepart depart = sysDepartService.queryCompByOrgCode(orgCode);
 		SysUser sysUser = sysUserService.getUserByName(username);
+		sysUser.setOrgCodeTxt(depart!=null?depart.getDepartName():"");
 		JSONObject obj = new JSONObject();
 		obj.put("userInfo", sysUser);
 		result.setResult(obj);

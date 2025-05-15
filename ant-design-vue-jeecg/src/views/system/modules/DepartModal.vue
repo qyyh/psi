@@ -15,40 +15,40 @@
         <a-form-model-item
           :labelCol="labelCol"
           :wrapperCol="wrapperCol"
-          label="机构名称"
+          label="门店名称"
           prop="departName"
           :hidden="false"
           hasFeedback >
-          <a-input id="departName" placeholder="请输入机构/部门名称" v-model="model.departName"/>
+          <a-input id="departName" placeholder="请输入大区/门店名称" v-model="model.departName"/>
         </a-form-model-item>
-        <a-form-model-item :labelCol="labelCol" :wrapperCol="wrapperCol" :hidden="seen" label="上级部门" hasFeedback>
+        <a-form-model-item :labelCol="labelCol" :wrapperCol="wrapperCol" :hidden="seen" label="上级门店" hasFeedback>
         <a-tree-select
           style="width:100%"
           :dropdownStyle="{maxHeight:'200px',overflow:'auto'}"
           :treeData="departTree"
           v-model="model.parentId"
-          placeholder="请选择上级部门"
+          placeholder="请选择上级门店"
           :disabled="condition">
         </a-tree-select>
         </a-form-model-item>
         <a-form-model-item
           :labelCol="labelCol"
           :wrapperCol="wrapperCol"
-          label="机构类型">
+          label="门店类型">
          <template v-if="seen">
-            <a-radio-group v-model="model.orgCategory" placeholder="请选择机构类型">
+            <a-radio-group v-model="model.orgCategory" placeholder="请选择门店类型">
               <a-radio value="1">
-                公司
+                大区
               </a-radio>
             </a-radio-group>
           </template>
           <template v-else>
-            <a-radio-group v-model="model.orgCategory" placeholder="请选择机构类型">
+            <a-radio-group v-model="model.orgCategory" placeholder="请选择门店类型">
               <a-radio value="2">
-                部门
+                永辉
               </a-radio>
               <a-radio value="3">
-                岗位
+                物美
               </a-radio>
             </a-radio-group>
        </template>
@@ -66,21 +66,21 @@
         <a-form-model-item
           :labelCol="labelCol"
           :wrapperCol="wrapperCol"
-          label="传真">
-          <a-input placeholder="请输入传真" v-model="model.fax"/>
+          label="门店确认码">
+          <a-input placeholder="请输入门店确认码" v-model="model.fax"/>
         </a-form-model-item>
         <a-form-model-item
           :labelCol="labelCol"
           :wrapperCol="wrapperCol"
           label="地址">
-          <a-input placeholder="请输入地址" v-model="model.address"/>
+          <a-textarea placeholder="请输入地址" v-model="model.address"/>
         </a-form-model-item>
-        <a-form-model-item
-          :labelCol="labelCol"
-          :wrapperCol="wrapperCol"
-          label="排序">
-          <a-input-number v-model="model.departOrder"/>
-        </a-form-model-item>
+<!--        <a-form-model-item-->
+<!--          :labelCol="labelCol"-->
+<!--          :wrapperCol="wrapperCol"-->
+<!--          label="排序">-->
+<!--          <a-input-number v-model="model.departOrder"/>-->
+<!--        </a-form-model-item>-->
         <a-form-model-item
           :labelCol="labelCol"
           :wrapperCol="wrapperCol"
@@ -130,10 +130,10 @@
 
         confirmLoading: false,
         validatorRules:{
-          departName:[{ required: true, message: '请输入机构/部门名称!' }],
-          orgCode:[{ required: true, message: '请输入机构编码!' }],
+          departName:[{ required: true, message: '请输入机构/门店名称!' }],
+          orgCode:[{ required: true, message: '请输入门店编码!' }],
           mobile: [{validator:this.validateMobile}],
-          orgCategory:[{required: true, message: '请输入机构类型!'}]
+          orgCategory:[{required: true, message: '请输入门店类型!'}]
         },
         url: {
           add: "/sys/sysDepart/add",

@@ -27,21 +27,21 @@
               </j-tree-select>
             </a-form-item>
           </a-col>
-          <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item label="税控编码">
-                <a-input placeholder="请输入" v-model="queryParam.taxCode"/>
-              </a-form-item>
-            </a-col>
-          </template>
+<!--          <template v-if="toggleSearchStatus">-->
+<!--            <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
+<!--              <a-form-item label="税控编码">-->
+<!--                <a-input placeholder="请输入" v-model="queryParam.taxCode"/>-->
+<!--              </a-form-item>-->
+<!--            </a-col>-->
+<!--          </template>-->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">查询</a-button>
               <a-button @click="searchReset" icon="reload" style="margin-left: 8px">重置</a-button>
-              <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? '收起' : '展开' }}
-                <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
-              </a>
+<!--              <a @click="handleToggleSearch" style="margin-left: 8px">-->
+<!--                {{ toggleSearchStatus ? '收起' : '展开' }}-->
+<!--                <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>-->
+<!--              </a>-->
             </span>
           </a-col>
         </a-row>
@@ -141,6 +141,7 @@
           },
           {
             title:'名称',
+            width:180,
             fixed:"left",
             align:"left",
             dataIndex: 'name',
@@ -154,7 +155,7 @@
           },
           {
             title:'分类',
-            width:160,
+            width:80,
             align:"left",
             dataIndex: 'categoryId_dictText',
             sorter: true
@@ -176,12 +177,12 @@
             dataIndex: 'salePrice',
             customRender: t => XEUtils.commafy(t,{digits: 2})
           },
-          {
-            title:'税控编码',
-            width:160,
-            align:"center",
-            dataIndex: 'taxCode'
-          },
+          // {
+          //   title:'税控编码',
+          //   width:160,
+          //   align:"center",
+          //   dataIndex: 'taxCode'
+          // },
           {
             title:'启用',
             width:75,
@@ -219,8 +220,6 @@
             width:100,
             align:"center",
             dataIndex: 'updateBy_dictText'
-          },
-          {
           },
           {
             title: '操作',

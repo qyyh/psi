@@ -11,12 +11,12 @@ import java.util.Date;
 public class BillNoRule implements IFillRuleHandler {
     @Override
     public Object execute(JSONObject params, JSONObject formData) {
-        String prefix = "", period = "";
+        String prefix = "", period = "",orgCode ="";
         Integer seqLen = 0;
         if (params != null) {
             Object obj = params.get("prefix");
             if (obj != null) prefix = obj.toString();
-
+            orgCode = formData.getString("orgCode");
             obj = params.get("period");
             if (obj != null) period = obj.toString();
 
@@ -25,7 +25,7 @@ public class BillNoRule implements IFillRuleHandler {
         }
 
         SimpleDateFormat format = new SimpleDateFormat(period);
-        String k = prefix + format.format(new Date());
+        String k = orgCode+"-"+ prefix + format.format(new Date());
         if (k == null || k.length() == 0) {
             return null;
         }

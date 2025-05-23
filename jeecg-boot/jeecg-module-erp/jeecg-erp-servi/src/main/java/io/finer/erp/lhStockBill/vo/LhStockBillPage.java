@@ -38,8 +38,8 @@ public class LhStockBillPage {
 	@ApiModelProperty(value = "物料类型id")
     private String materCategoryId;
 	/**单据类型*/
-	@Excel(name = "单据类型", width = 15, dictTable = "bas_material_category", dicText = "name", dicCode = "id")
-    @Dict(dictTable = "bas_material_category", dicText = "name", dicCode = "id")
+	@Excel(name = "单据类型", width = 15,  dicCode = "lh_bill_category")
+    @Dict(dicCode = "lh_bill_category")
 	@ApiModelProperty(value = "单据类型")
     private String billCategory;
 	/**单据时间*/
@@ -54,8 +54,8 @@ public class LhStockBillPage {
 	@ApiModelProperty(value = "发货人")
     private String inOperator;
 	/**单据状态*/
-	@Excel(name = "单据状态", width = 15, dictTable = "bas_material_category", dicText = "name", dicCode = "id")
-    @Dict(dictTable = "bas_material_category", dicText = "name", dicCode = "id")
+	@Excel(name = "单据状态", width = 15,  dicCode = "lh_bill_status")
+    @Dict( dicCode = "lh_bill_status")
 	@ApiModelProperty(value = "单据状态")
     private String billStatus;
 	/**报货人*/

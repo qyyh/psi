@@ -35,6 +35,8 @@ public class LhStockBillServiceImpl extends ServiceImpl<LhStockBillMapper, LhSto
 			for(LhStockBillDetail entity:lhStockBillDetailList) {
 				//外键设置
 				entity.setMaterId(lhStockBill.getId());
+				entity.setOrgCode(lhStockBill.getOrgCode());
+				entity.setMaterCategoryId(lhStockBill.getMaterCategoryId());
 				lhStockBillDetailMapper.insert(entity);
 			}
 		}

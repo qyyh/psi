@@ -235,7 +235,7 @@
             let params = { id: this.model.id }
             this.requestSubTableData(this.url.lhStockCheckDetail.list, params, this.entryTable)
           }
-        }, 200)
+        }, 100)
 
       },
       //校验所有一对一子表表单

@@ -6,7 +6,12 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="门店code">
-              <j-dict-select-tag placeholder="请选择门店code" v-model="queryParam.orgCode" dictCode="sys_depart,depart_name,org_code"/>
+              <j-search-select-tag type="list" v-model="queryParam.orgCode" :dict="`sys_depart,depart_name,org_code,(id IN (SELECT dept_id FROM sys_user_dept WHERE username='${operator}') and org_category <>'1' )`" placeholder="请选择门店名称" />
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item label="单据类型">
+              <j-dict-select-tag placeholder="请选择单据类型" v-model="queryParam.billCategory" dictCode="lh_bill_category"/>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -14,25 +19,21 @@
               <j-dict-select-tag placeholder="请选择物料类型id" v-model="queryParam.materCategoryId" dictCode="bas_material_category,name,id"/>
             </a-form-item>
           </a-col>
+
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item label="单据类型">
-                <j-dict-select-tag placeholder="请选择单据类型" v-model="queryParam.billCategory" dictCode="bas_material_category,name,id"/>
-              </a-form-item>
-            </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="单据时间">
                 <j-date :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择单据时间" v-model="queryParam.billTime"></j-date>
               </a-form-item>
             </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item label="发货人">
-                <j-select-user-by-dep placeholder="请选择发货人" v-model="queryParam.inOperator"/>
-              </a-form-item>
-            </a-col>
+<!--            <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
+<!--              <a-form-item label="发货人">-->
+<!--                <j-select-user-by-dep placeholder="请选择发货人" v-model="queryParam.inOperator"/>-->
+<!--              </a-form-item>-->
+<!--            </a-col>-->
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="单据状态">
-                <j-dict-select-tag placeholder="请选择单据状态" v-model="queryParam.billStatus" dictCode="bas_material_category,name,id"/>
+                <j-dict-select-tag placeholder="请选择单据状态" v-model="queryParam.billStatus" dictCode="lh_bill_status"/>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -58,13 +59,15 @@
     
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
+<!--      <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>-->
+      <a-button @click="handleAdd1" type="primary" icon="plus">报水果</a-button>
+      <a-button @click="handleAdd2" type="primary" icon="plus">报耗材</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('报货/出货单')">导出</a-button>
-      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
-        <a-button type="primary" icon="import">导入</a-button>
-      </a-upload>
+<!--      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">-->
+<!--        <a-button type="primary" icon="import">导入</a-button>-->
+<!--      </a-upload>-->
       <!-- 高级查询区域 -->
-      <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
+<!--      <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>-->
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>删除</a-menu-item>
@@ -146,6 +149,8 @@
   import LhStockBillModal from './modules/LhStockBillModal'
   import {filterMultiDictText} from '@/components/dict/JDictSelectUtil'
   import '@/assets/less/TableExpand.less'
+  import Vue from "vue";
+  import {USER_INFO} from "@/store/mutation-types";
 
   export default {
     name: "LhStockBillList",
@@ -156,6 +161,8 @@
     data () {
       return {
         description: '报货/出货单管理页面',
+        operator: Vue.ls.get(USER_INFO).username,
+
         // 表头
         columns: [
           {
@@ -233,16 +240,31 @@
       }
     },
     methods: {
+      handleAdd1: function () {
+        this.$refs.modalForm.categoryId='1919645437191565313'
+        this.$refs.modalForm.billCategory='bill_in'
+        this.$refs.modalForm.billStatus='init'
+        this.$refs.modalForm.add();
+        this.$refs.modalForm.disableSubmit = false;
+      },
+      handleAdd2: function () {
+        this.$refs.modalForm.categoryId='1919645669014941698'
+        this.$refs.modalForm.billCategory='bill_in'
+        this.$refs.modalForm.billStatus='init'
+        this.$refs.modalForm.add();
+        this.$refs.modalForm.disableSubmit = false;
+      },
+
       initDictConfig(){
       },
       getSuperFieldList(){
         let fieldList=[];
         fieldList.push({type:'string',value:'orgCode',text:'门店code',dictCode:"sys_depart,depart_name,org_code"})
         fieldList.push({type:'string',value:'materCategoryId',text:'物料类型id',dictCode:"bas_material_category,name,id"})
-        fieldList.push({type:'string',value:'billCategory',text:'单据类型',dictCode:"bas_material_category,name,id"})
+        fieldList.push({type:'string',value:'billCategory',text:'单据类型',dictCode:"lh_bill_category"})
         fieldList.push({type:'datetime',value:'billTime',text:'单据时间'})
         fieldList.push({type:'sel_user',value:'inOperator',text:'发货人'})
-        fieldList.push({type:'string',value:'billStatus',text:'单据状态',dictCode:"bas_material_category,name,id"})
+        fieldList.push({type:'string',value:'billStatus',text:'单据状态',dictCode:"lh_bill_status"})
         fieldList.push({type:'sel_user',value:'operator',text:'报货人'})
         this.superFieldList = fieldList
       }

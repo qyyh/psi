@@ -43,14 +43,7 @@
             </a-radio-group>
           </template>
           <template v-else>
-            <a-radio-group v-model="model.orgCategory" placeholder="请选择门店类型">
-              <a-radio value="2">
-                永辉
-              </a-radio>
-              <a-radio value="3">
-                物美
-              </a-radio>
-            </a-radio-group>
+            <j-search-select-tag v-model="model.orgCategory" dict="lh_org_category" placeholder="请选择门店名称" />
        </template>
         </a-form-model-item>
         <a-form-model-item :labelCol="labelCol" :wrapperCol="wrapperCol" label="部门负责人">

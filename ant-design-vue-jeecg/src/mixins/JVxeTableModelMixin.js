@@ -65,6 +65,13 @@ export const JVxeTableModelMixin = {
       if (typeof this.addAfter === 'function') this.addAfter(this.model)
       this.edit(this.model)
     },
+
+    addEdit() {
+      if (typeof this.addBefore === 'function') this.addBefore()
+      if (typeof this.addAfter === 'function') this.addAfter(this.model)
+      this.edit(this.model)
+    },
+
     /** 当点击了编辑（修改）按钮时调用此方法 */
     edit(record) {
       if (typeof this.editBefore === 'function') this.editBefore(record)

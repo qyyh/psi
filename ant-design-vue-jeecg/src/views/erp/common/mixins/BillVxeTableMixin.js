@@ -43,7 +43,7 @@ export const BillVxeTableMixin = {
     },
 
     //vue created时，删除物料列的dictCode，加载相关数据，设置物料列的options
-    initMaterialRelated(entryTable) {
+    initMaterialRelated(entryTable,categoryId) {
       if (this.disabled) return;
       entryTable = entryTable || this.entryTable;
       const col = entryTable.columns.find(c => c.key === 'materialId');
@@ -54,10 +54,25 @@ export const BillVxeTableMixin = {
       const that = this;
       this.requestSubTableData(this.materialTable.url.list, {}, this.materialTable, success);
       function success() {
-        that.materialTable.selectOptions = that.materialTable.dataSource.map(m => ({value: m.id, text: m.auxName}));
+        that.materialTable.selectOptions = that.materialTable.dataSource.filter(i=>categoryId==null || i.categoryId===categoryId).map(m => ({value: m.id, text: m.auxName}));
         col.options = that.materialTable.selectOptions;
         emitColumnsChange(entryTable.columns);
       }
+    },
+
+    refreshMaterialRelated(entryTable,categoryId) {
+      if (this.disabled) return;
+      entryTable = entryTable || this.entryTable;
+      const col = entryTable.columns.find(c => c.key === 'materialId');
+      if (!col || col.disabled) return;
+      delete col.dictCode;
+      this.materialTable.dataSource =[];
+      const that = this;
+      this.requestSubTableData(this.materialTable.url.list, {}, this.materialTable, ()=>{
+        that.materialTable.selectOptions = that.materialTable.dataSource.filter(i=>categoryId==null ||i.categoryId===categoryId).map(m => ({value: m.id, text: m.auxName}));
+        col.options = that.materialTable.selectOptions;
+        emitColumnsChange(entryTable.columns);
+      });
     },
 
     //JVxeTable editActived时，删除单位列的dictCode，设置单位列的options
@@ -93,8 +108,12 @@ export const BillVxeTableMixin = {
       //设置单位列的options
       const col = entryJVxeTable.vxeColumns.find(c => c.key === 'unitId');
       if (!!col && !col.disabled)
+      {
         col.options = material && material.validUnitList ?
           material.validUnitList.map(u => ({value: u.id, text: u.name})) : [];
+        row.unitId = material && material.validUnitList ? material.validUnitList[0].id: '';
+      }
+
 
       //清空其他关联列值
       if (emptyColumnKeys && emptyColumnKeys.length > 0) this.emptyColumns(row, emptyColumnKeys, entryJVxeTable);

@@ -111,7 +111,8 @@
           {
             title: '部门',
             align: 'center',
-            dataIndex: 'orgCodeTxt'
+            dataIndex: 'orgCodeTxt',
+            ellipsis: true
           }
         ],
         scrollTrigger: {},

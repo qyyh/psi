@@ -3,12 +3,12 @@
       <a-input
         v-show="!departIds"
         @click="openSelect"
-        placeholder="请点击选择部门"
+        placeholder="请点击选择门店"
         v-model="departNames"
         readOnly
         :disabled="componentDisabled"
         class="jvxe-select-input">
-        <a-icon slot="prefix" type="cluster" title="部门选择控件"/>
+        <a-icon slot="prefix" type="cluster" title="门店选择控件"/>
       </a-input>
       <j-select-depart-modal
         ref="innerDepartSelectModal"

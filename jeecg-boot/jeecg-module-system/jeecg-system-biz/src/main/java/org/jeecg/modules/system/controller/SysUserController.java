@@ -901,11 +901,14 @@ public class SysUserController {
      * @return
      */
     @RequestMapping(value = "/getCurrentUserDeparts", method = RequestMethod.GET)
-    public Result<Map<String,Object>> getCurrentUserDeparts() {
+    public Result<Map<String,Object>> getCurrentUserDeparts(@RequestParam(name="exclude", defaultValue="0") String exclude) {
         Result<Map<String,Object>> result = new Result<Map<String,Object>>();
         try {
         	LoginUser sysUser = (LoginUser)SecurityUtils.getSubject().getPrincipal();
             List<SysDepart> list = this.sysDepartService.queryUserDeparts(sysUser.getId());
+            if (exclude.equals("1")){
+                list = list.stream().filter(item->!item.getOrgCategory().equals("1")).collect(Collectors.toList());
+            }
             Map<String,Object> map = new HashMap(5);
             map.put("list", list);
             map.put("orgCode", sysUser.getOrgCode());

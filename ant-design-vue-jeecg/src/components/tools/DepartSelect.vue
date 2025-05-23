@@ -50,7 +50,7 @@
     props:{
       title:{
         type:String,
-        default:"部门选择",
+        default:"门店选择",
         required:false
       },
       closable:{
@@ -89,7 +89,7 @@
         return new Promise(resolve => {
           let url = "/sys/user/getCurrentUserDeparts"
           this.currDepartName=''
-          getAction(url).then(res=>{
+          getAction(url,{"exclude":"1"}).then(res=>{
             if(res.success){
               let departs = res.result.list
               let orgCode = res.result.orgCode
@@ -104,7 +104,7 @@
               this.departSelected = orgCode
               this.departList  = departs
               if(this.currDepartName){
-                this.currTitle ="部门切换（当前部门 : "+this.currDepartName+"）"
+                this.currTitle ="门店切换（当前门店 : "+this.currDepartName+"）"
               }
 
             }
@@ -139,7 +139,7 @@
         this.loadDepartList().then(()=>{
           this.visible=true
           if(!this.departList || this.departList.length<=0){
-            this.$message.warning("您尚未设置部门信息!")
+            this.$message.warning("您尚未设置门店信息!")
             this.departClear()
           }
         })

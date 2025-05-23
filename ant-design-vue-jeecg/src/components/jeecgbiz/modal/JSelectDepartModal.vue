@@ -1,6 +1,6 @@
 <template>
   <j-modal
-    title="选择部门"
+    title="选择门店"
     :width="modalWidth"
     :visible="visible"
     :confirmLoading="confirmLoading"
@@ -11,7 +11,7 @@
     switchFullscreen
     cancelText="关闭">
     <a-spin tip="Loading..." :spinning="false">
-      <a-input-search v-model="searchValue" style="margin-bottom: 1px" placeholder="请输入部门名称按回车进行搜索" />
+      <a-input-search v-model="searchValue" style="margin-bottom: 1px" placeholder="请输入门店名称按回车进行搜索" />
       <a-empty v-if="filterTreeData.length===0"></a-empty>
       <a-tree
         v-else

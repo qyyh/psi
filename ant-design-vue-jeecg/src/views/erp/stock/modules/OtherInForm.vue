@@ -26,11 +26,26 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
-            <a-form-model-item label="入库经办" :labelCol="labelCol3" :wrapperCol="wrapperCol3" prop="handler">
+            <a-form-model-item label="报货经办" :labelCol="labelCol3" :wrapperCol="wrapperCol3" prop="handler">
               <j-select-user-by-dep v-model="model.handler" :multi="false" :disabled="disabled"/>
             </a-form-model-item>
           </a-col>
+
+          <a-col :span="8" >
+            <a-form-model-item label="报货门店" :labelCol="labelCol3" :wrapperCol="wrapperCol3" prop="opDept" ref="opDeptFmi">
+                 <j-dict-select-tag ref="opDept"  v-model="model.opDept" placeholder="请选择"
+                                   :dictCode="`sys_depart,depart_name,org_code,(id IN (SELECT dept_id FROM sys_user_dept WHERE username='${model.operator}'))` "
+                                   :disabled="true" @change="val => resetSrc()"/>
+            </a-form-model-item>
+          </a-col>
+          <a-col :span="8">
+            <a-form-model-item label="物料分类" :labelCol="labelCol3" :wrapperCol="wrapperCol3" prop="materialCategoryId">
+              <j-tree-select v-model="model.materialCategoryId" dict="bas_material_category,name,id" pidValue="0"
+                             hasChildField="has_child" placeholder="请选择" @change="onChange" :disabled="disabled"/>
+            </a-form-model-item>
+          </a-col>
         </a-row>
+
 
         <!-- 子表单区域 -->
         <a-tabs v-model="activeKey" @change="handleChangeTabs">
@@ -79,6 +94,9 @@
   import BillHeader from "../../common/components/BillHeader";
   import BillFooter from "../../common/components/BillFooter";
   import VxeTableColumnsSetter from "../../common/components/VxeTableColumnsSetter";
+  import Vue from "vue";
+  import {USER_INFO} from "@/store/mutation-types";
+  import {emitColumnsChange} from "@views/erp/common/utils/util";
 
   export default {
     name: 'OtherInForm',
@@ -98,6 +116,9 @@
           stockIoType: '199', //其他入库
           hasRp: 0,
           hasSwell: 0,
+          opDept:Vue.ls.get(USER_INFO).orgCode,
+          operator: Vue.ls.get(USER_INFO).username,
+          materialCategoryId:'1919645437191565313',
         },
 
         validatorRules: {},
@@ -143,6 +164,32 @@
               validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
+              title: '入库数量',
+              key: 'qty',
+              type: JVXETypes.inputNumber,
+              width:"120px",
+              align:"right",
+              fixed: 'left',
+              // formatter: this.formatQty,
+              placeholder: '请输入',
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }, {handler: this.rubricValidator}],
+              statistics: ['sum'],
+            },
+            {
+              title: '单位',
+              key: 'unitId',
+              type: JVXETypes.selectSearch,
+              options:[],
+              dictCode:"bas_unit,name,id",
+              width:"90px",
+              align:"center",
+              fixed: 'left',
+              placeholder: '请输入',
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
+            },
+            {
               title: '规格型号',
               key: 'materialModel',
               type: JVXETypes.input,
@@ -179,30 +226,6 @@
               validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
-              title: '单位',
-              key: 'unitId',
-              type: JVXETypes.selectSearch,
-              options:[],
-              dictCode:"bas_unit,name,id",
-              width:"90px",
-              align:"center",
-              placeholder: '请输入',
-              defaultValue:'',
-              validateRules: [{ required: true, message: '${title}不能为空' }],
-            },
-            {
-              title: '入库数量',
-              key: 'qty',
-              type: JVXETypes.inputNumber,
-              width:"120px",
-              align:"right",
-              formatter: this.formatQty,
-              placeholder: '请输入',
-              defaultValue:'',
-              validateRules: [{ required: true, message: '${title}不能为空' }, {handler: this.rubricValidator}],
-              statistics: ['sum'],
-            },
-            {
               title: '单位金额',
               key: 'price',
               type: JVXETypes.inputNumber,
@@ -211,7 +234,6 @@
               formatter: this.formatAmt,
               placeholder: '请输入',
               defaultValue:'',
-              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '入库金额',
@@ -222,7 +244,7 @@
               formatter: this.formatAmt,
               placeholder: '请输入',
               defaultValue: '',
-              validateRules: [{required: true, message: '${title}不能为空'}, {handler: this.costValidator}],
+              validateRules: [{handler: this.costValidator}],
               statistics: ['sum'],
             },
             {
@@ -262,15 +284,32 @@
     },
 
     created() {
-      if (!this.disabled) this.initMaterialRelated();
+      if (!this.disabled) {
+        if(this.model.materialCategoryId){
+          this.initMaterialRelated(null, this.model.materialCategoryId);
+        }else {
+          this.initMaterialRelated();
+        }
+      }
     },
 
     methods: {
+      onChange(value){
+        if (!this.disabled) {
+          this.model.materialCategoryId = value
+          this.entryTable.dataSource=[];
+          this.refreshMaterialRelated(null, this.model.materialCategoryId);
+        }
+      },
+      resetSrc() {
+
+      },
       addBefore(){
         this.entryTable.dataSource=[];
       },
 
       addAfter() {
+        // console.log(Vue.ls.get(USER_INFO))
         this.$refs.billHeader.fillBillNo(
         'stk_qtrk_bill_no',
         (billNo) => {

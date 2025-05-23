@@ -28,12 +28,12 @@
               </a-form-item>
             </a-col>
             <a-col :xl="4" :lg="6" :md="7" :sm="24">
-              <a-form-item label="单据阶段">
+              <a-form-item label="单据阶段1">
                 <j-dict-select-tag v-model="queryParam.billStage" dictCode="x_bill_stage"/>
               </a-form-item>
             </a-col>
             <a-col :xl="4" :lg="6" :md="7" :sm="24">
-              <a-form-item label="已生效">
+              <a-form-item label="已生效1">
                 <j-dict-select-tag v-model="queryParam.isEffective" dictCode="yn"/>
               </a-form-item>
             </a-col>

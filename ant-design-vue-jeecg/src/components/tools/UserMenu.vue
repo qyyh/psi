@@ -36,11 +36,12 @@
     <a-dropdown>
       <span class="action action-full ant-dropdown-link user-dropdown-menu">
         <span v-if="isDesktop()">欢迎您，{{ nickname() }}</span>
+        <span v-if="!isDesktop()"><a-icon type="setting"/></span>
       </span>
       <a-menu slot="overlay" class="user-dropdown-menu-wrapper">
         <a-menu-item key="5" @click="updateCurrentDepart">
           <a-icon type="cluster"/>
-          <span>切换部门</span>
+          <span>切换门店</span>
         </a-menu-item>
         <a-menu-item key="4" @click="updatePassword">
           <a-icon type="setting"/>
@@ -64,15 +65,18 @@
       </a-menu>
     </a-dropdown>
     <!--20221107 cfm add -->
-    <span style="margin: 0 8px">当前月度：{{bizPeriod().year}}-{{bizPeriod().month}}</span>
+<!--    <span style="margin: 0 8px">当前月度：{{bizPeriod().year}}-{{bizPeriod().month}}</span>-->
+    <span style="margin: 0 8px"> <a-icon type="time"/> {{ currentTime  }}</span>
 
     <user-password ref="userPassword"></user-password>
-    <depart-select ref="departSelect" :closable="true" title="部门切换"></depart-select>
+    <depart-select ref="departSelect" :closable="true" title="门店切换"></depart-select>
     <setting-drawer ref="settingDrawer" :closable="true" title="系统设置"></setting-drawer>
   </div>
 </template>
 
 <script>
+
+  import moment from 'moment'
   import HeaderNotice from './HeaderNotice'
   import UserPassword from './UserPassword'
   import SettingDrawer from "@/components/setting/SettingDrawer";
@@ -82,6 +86,7 @@
   import { getFileAccessHttpUrl,getAction } from "@/api/manage"
   import Vue from 'vue'
   import { UI_CACHE_DB_DICT_DATA } from "@/store/mutation-types"
+  moment.locale('zh-cn')
 
   export default {
     name: "UserMenu",
@@ -93,6 +98,7 @@
         searchMenuComp: 'span',
         searchMenuVisible: false,
         // update-begin author:sunjianlei date:20200219 for: 头部菜单搜索规范命名 --------------
+        currentTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),
       }
     },
 
@@ -116,12 +122,16 @@
       this.searchMenuOptions=[...lists]
 
       //20221108 cfm add
-      this.getBizPeriod();
+      // this.getBizPeriod();
+      setInterval(() => {
+        this.currentTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
+      }, 1000)
+
     },
 
     mounted() {
       //如果是单点登录模式
-      if (process.env.VUE_APP_SSO == 'true') {
+      if (process.env.VUE_APP_SSO === 'true') {
         let depart = this.userInfo().orgCode
         if (!depart) {
           this.updateCurrentDepart()

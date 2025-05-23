@@ -1,6 +1,6 @@
 <template>
   <j-modal
-    :title="'其他入库 - ' + title"
+    :title="'门店报货 - ' + title"
     :width="width"
     :visible="visible"
     :maskClosable="false"

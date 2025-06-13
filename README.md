@@ -3,7 +3,7 @@ Finer 进销存系统
 
 [![AUR](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg)]()
 [![](https://img.shields.io/badge/Author-FINER团队-orange.svg)]()
-[![](https://img.shields.io/badge/version-2.0.2-brightgreen.svg)]()
+[![](https://img.shields.io/badge/version-2.0.10-brightgreen.svg)]()
 
 介绍
 -----------------------------------
@@ -65,8 +65,8 @@ http://117.72.79.154
 │     ├─采购订单汇总-供应商
 │     └─采购订单汇总-物料
 ├─库存管理（（商业版可以扫码出入库和盘点）
-│  ├─生产管理（商业版）
-│  │  ├─生产领料
+│  ├─生产出入库（商业版）
+│  │  ├─生产领料（可按BOM领料）
 │  │  ├─生产退料
 │  │  ├─产品入库
 │  │  ├─产品组装

@@ -27,7 +27,7 @@ Finer 进销存系统是一款面向中小企业的管理软件，基于二十�
 - 微信： cfm999-qq-com
 - 邮件： cfm999@qq.com 
 
-演示系统
+演示系统（标准版）
 -----------------------------------
 http://117.72.79.154
 - 用户名：psi
@@ -303,13 +303,13 @@ http://117.72.79.154
 - 数据库脚本：MySQL5.7
 
 #### 后端
-- 基础框架：Spring Boot 2.6.6
+- 基础框架：Spring Boot 2.6
 - 微服务框架： Spring Cloud Alibaba 2021.0.1.0
-- 持久层框架：MybatisPlus 3.5.1
+- 持久层框架：MybatisPlus 3.5
 - 报表工具： JimuReport 1.6.6
-- 安全框架：Apache Shiro 1.8.0，Jwt 3.11.0
+- 安全框架：Apache Shiro 1.13.0，Jwt 3.11.0
 - 微服务技术栈：Spring Cloud Alibaba、Nacos、Gateway、Sentinel、Skywalking
-- 数据库连接池：阿里巴巴Druid 1.1.22
+- 数据库连接池：阿里巴巴Druid 1.1.23
 - 日志打印：logback
 - 其他：autopoi, fastjson，poi，Swagger-ui，quartz, lombok（简化代码）等。
 
@@ -390,6 +390,6 @@ yarn run build
 yarn run lint
 ```
 
-捐赠
+点赞
 ----
-如果您觉得本项目还可以，请点个star~，也可以请作者喝杯咖啡 ^_^ 
+如果您觉得本项目还可以，请点个star~ ^_^ 
